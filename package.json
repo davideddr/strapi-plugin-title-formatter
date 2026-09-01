@@ -1,6 +1,6 @@
 {
     "name": "@davideddr/strapi-plugin-title-formatter",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "description": "A title formatter plugin for Strapi that allows you to format titles with bold, italic, and underline styles.",
     "keywords": [],
     "license": "MIT",
@@ -63,7 +63,6 @@
         "typescript": "^5.6.2"
     },
     "peerDependencies": {
-        "@strapi/sdk-plugin": "^5.2.7",
         "@strapi/strapi": "^5.1.1",
         "react": "^18.3.1",
         "react-dom": "^18.3.1",
