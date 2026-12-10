@@ -1,6 +1,6 @@
 import type { Core } from '@strapi/strapi';
 
-const bootstrap = ({ strapi }: { strapi: Core.Strapi }) => {
+const bootstrap = (_: { strapi: Core.Strapi }) => {
   // bootstrap phase
 };
 
