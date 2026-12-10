@@ -1,8 +1,20 @@
 {
     "name": "@davideddr/strapi-plugin-title-formatter",
-    "version": "1.0.6",
+    "version": "1.1.0",
     "description": "A title formatter plugin for Strapi that allows you to format titles with bold, italic, and underline styles.",
-    "keywords": [],
+    "keywords": [
+        "strapi",
+        "strapi-plugin",
+        "strapi-v5",
+        "strapi-custom-field",
+        "title",
+        "formatter",
+        "rich-text",
+        "custom-field",
+        "bold",
+        "italic",
+        "underline"
+    ],
     "license": "MIT",
     "author": {
         "name": "Davide Da Rech",
@@ -35,8 +47,11 @@
     ],
     "scripts": {
         "build": "strapi-plugin build",
-        "test:ts:back": "run -T tsc -p server/tsconfig.json",
-        "test:ts:front": "run -T tsc -p admin/tsconfig.json",
+        "lint": "eslint .",
+        "prepublishOnly": "npm run lint && npm run test && npm run build && npm run verify",
+        "test": "vitest run",
+        "test:ts:back": "tsc -p server/tsconfig.json --noEmit",
+        "test:ts:front": "tsc -p admin/tsconfig.json --noEmit",
         "verify": "strapi-plugin verify",
         "watch": "strapi-plugin watch",
         "watch:link": "strapi-plugin watch:link"
@@ -45,25 +60,30 @@
         "@strapi/design-system": "^2.2.4",
         "@strapi/icons": "^2.2.4",
         "node-html-parser": "^9.0.2",
-        "react-intl": "^6.7.0",
-        "showdown": "^2.1.0"
+        "react-intl": "^6.7.0"
     },
     "devDependencies": {
+        "@eslint/js": "^9.39.5",
         "@strapi/sdk-plugin": "^6.1.1",
         "@strapi/strapi": "^5.52.2",
         "@strapi/typescript-utils": "^5.52.2",
         "@types/react": "^18.3.11",
         "@types/react-dom": "^18.3.0",
-        "@types/showdown": "^2.0.6",
+        "eslint": "^9.39.5",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "globals": "^17.15.0",
         "prettier": "^3.9.6",
         "react": "^18.3.1",
         "react-dom": "^18.3.1",
         "react-router-dom": "^6.26.2",
         "styled-components": "^6.5.3",
-        "typescript": "^5.6.2"
+        "typescript": "^5.6.2",
+        "typescript-eslint": "^8.74.0",
+        "vitest": "^4.1.12"
     },
     "peerDependencies": {
         "@strapi/strapi": "^5.1.1",
+        "@strapi/utils": "^5.1.1",
         "react": "^18.3.1",
         "react-dom": "^18.3.1",
         "react-router-dom": "^6.26.2",
@@ -74,5 +94,8 @@
         "description": "A title formatter plugin for Strapi that allows you to format titles with bold, italic, and underline styles.",
         "kind": "plugin",
         "displayName": "Title Formatter"
+    },
+    "engines": {
+        "node": ">=20.0.0 <=26.x.x"
     }
 }

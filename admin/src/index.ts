@@ -1,11 +1,18 @@
 import { getTranslation } from './utils/getTranslation';
-import { PLUGIN_ID } from './pluginId';
+import { PLUGIN_ID } from '../../shared';
 import { Initializer } from './components/Initializer';
 import { PluginIcon } from './components/PluginIcon';
 import { prefixPluginTranslations } from './utils/prefixPluginTranslations';
 
+// Minimal view of the admin StrapiApp: the official types reject the custom field settings used below.
+interface PluginApp {
+  customFields: { register(field: unknown): void };
+  registerPlugin(plugin: unknown): void;
+  locales: string[];
+}
+
 export default {
-  register(app: any) {
+  register(app: PluginApp) {
     app.customFields.register({
       name: 'title-formatter',
       pluginId: PLUGIN_ID,
@@ -28,7 +35,10 @@ export default {
               id: getTranslation('field.required-field'),
               defaultMessage: 'Required field',
             },
-            description: "You won't be able to create an entry if this field is empty",
+            description: {
+              id: getTranslation('field.required.description'),
+              defaultMessage: "You won't be able to create an entry if this field is empty",
+            },
           },
           {
             sectionTitle: {
@@ -95,13 +105,62 @@ export default {
                   id: getTranslation('field.enableUnderline.label'),
                   defaultMessage: 'Underline',
                 },
+                defaultValue: true,
+              },
+            ],
+          },
+          {
+            sectionTitle: {
+              id: getTranslation('section.output'),
+              defaultMessage: 'Output',
+            },
+            items: [
+              {
+                name: 'options.output',
+                type: 'select',
+                intlLabel: {
+                  id: getTranslation('field.output.label'),
+                  defaultMessage: 'Output format',
+                },
+                description: {
+                  id: getTranslation('field.output.description'),
+                  defaultMessage: 'Format in which the value is stored',
+                },
+                defaultValue: 'html',
+                options: [
+                  {
+                    key: 'html',
+                    value: 'html',
+                    metadatas: { intlLabel: { id: getTranslation('field.output.html'), defaultMessage: 'HTML' } },
+                  },
+                  {
+                    key: 'markdown',
+                    value: 'markdown',
+                    metadatas: {
+                      intlLabel: { id: getTranslation('field.output.markdown'), defaultMessage: 'Markdown' },
+                    },
+                  },
+                ],
+              },
+              {
+                name: 'options.allowLineBreaks',
+                type: 'checkbox',
+                intlLabel: {
+                  id: getTranslation('field.allowLineBreaks.label'),
+                  defaultMessage: 'Allow line breaks',
+                },
+                description: {
+                  id: getTranslation('field.allowLineBreaks.description'),
+                  defaultMessage: 'When disabled, line breaks are replaced by spaces',
+                },
+                defaultValue: true,
               },
             ],
           },
         ],
       },
       components: {
-        Input: async () => import(/* webpackChunkName: "video-field-input-component" */ './components/Input'),
+        Input: async () => import(/* webpackChunkName: "title-formatter-input" */ './components/Input'),
       },
     });
 
@@ -113,11 +172,11 @@ export default {
     });
   },
 
-  async registerTrads(app: any) {
+  async registerTrads(app: Pick<PluginApp, 'locales'>) {
     const { locales } = app;
 
     const importedTranslations = await Promise.all(
-      (locales as string[]).map((locale) => {
+      locales.map((locale) => {
         return import(`./translations/${locale}.json`)
           .then(({ default: data }) => {
             return {

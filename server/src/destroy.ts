@@ -1,6 +1,6 @@
 import type { Core } from '@strapi/strapi';
 
-const destroy = ({ strapi }: { strapi: Core.Strapi }) => {
+const destroy = (_: { strapi: Core.Strapi }) => {
   // destroy phase
 };
 
