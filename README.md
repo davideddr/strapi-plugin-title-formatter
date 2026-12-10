@@ -212,5 +212,14 @@ npm run watch:link  # develop against a local Strapi project
 
 `npm publish` runs lint, test, build and verify through `prepublishOnly`. The same steps run in CI (GitHub Actions) on a Node 20, 22, 24 and 26 matrix.
 
+## Releasing
+Bump `version` in `package.json` and set the release date in `CHANGELOG.md` through a PR. Once merged, tag and push:
+
+```sh
+git tag vX.Y.Z && git push origin vX.Y.Z
+```
+
+The `Release` workflow publishes to npm with trusted publishing (OIDC, no token) and provenance. The tag must match the `package.json` version.
+
 ## Changelog
 See [CHANGELOG.md](./CHANGELOG.md).
